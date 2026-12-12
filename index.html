@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c11'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%233ee8c5'/%3E%3C/svg%3E">
 <title>Тимур — Портфолио · Программист, сисадмин, GameDev</title>
 <meta name="description" content="Портфолио Тимура — программист, системный администратор, GameDev. Сайты, игры на Godot, администрирование серверов.">
 
@@ -53,14 +54,13 @@
   body{
     font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
     background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;
-    -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
-    -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+    -webkit-tap-highlight-color:transparent;
     min-height:100dvh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;position:relative;
   }
   body.no-scroll{overflow:hidden}
   img{
     -webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;
-    -webkit-user-select:none;user-select:none;pointer-events:none;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none;
   }
   input,textarea{-webkit-user-select:text;user-select:text}
 
@@ -84,25 +84,6 @@
     -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
   }
 
-  .cursor-glow{
-    position:fixed;top:0;left:0;width:520px;height:520px;
-    margin-left:-260px;margin-top:-260px;border-radius:50%;
-    background:radial-gradient(circle at center,
-      rgba(62,232,197,.18) 0%, rgba(139,123,255,.12) 32%,
-      rgba(62,232,197,.05) 56%, transparent 75%);
-    filter:blur(30px);pointer-events:none;z-index:0;opacity:0;
-    transition:opacity .5s ease;will-change:transform,opacity;
-    transform:translate3d(-9999px,-9999px,0);
-  }
-  .cursor-glow.active{opacity:1}
-
-  .read-progress{
-    position:fixed;top:0;left:0;height:2px;width:0;
-    background:var(--grad);z-index:200;pointer-events:none;
-    box-shadow:0 0 12px rgba(62,232,197,.5);
-    transition:width .1s linear;
-  }
-
   .container{
     width:min(1120px,92%);margin-inline:auto;
     padding-left:max(var(--safe-left),0px);
@@ -111,7 +92,7 @@
   }
 
   header{
-    position:sticky;top:0;z-index:100;
+    position:sticky;top:0;z-index:110;
     backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
     background:rgba(10,12,17,.72);
     border-bottom:1px solid var(--stroke);
@@ -196,23 +177,7 @@
       0 0 80px rgba(62,232,197,.35),
       0 0 140px rgba(139,123,255,.25);
     position:relative;order:-1;
-    animation:avatarFloat 6s ease-in-out infinite;
-    transition:transform .15s ease-out;
   }
-  @keyframes avatarFloat{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-6px)}
-  }
-  .avatar-wrap::before{
-    content:"";position:absolute;inset:-3px;border-radius:50%;
-    background:conic-gradient(from 0deg, rgba(62,232,197,0), rgba(62,232,197,.85), rgba(139,123,255,.85), rgba(139,123,255,0));
-    z-index:-1;opacity:.75;animation:spin 9s linear infinite;filter:blur(4px);
-  }
-  .avatar-wrap::after{
-    content:"";position:absolute;inset:-18px;border-radius:50%;
-    border:1px dashed rgba(62,232,197,.22);animation:spin 30s linear infinite;
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
   .avatar{
     width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
     background:linear-gradient(135deg,#1a1030,#0d2a2a);border:4px solid var(--bg);
@@ -247,12 +212,6 @@
   .hero p{color:var(--muted);font-size:clamp(1rem,1.8vw,1.14rem);max-width:600px;margin-bottom:38px;line-height:1.7}
 
   .typing{display:inline-block;min-height:1.4em;position:relative;color:var(--accent);font-weight:600}
-  .typing-caret{
-    display:inline-block;width:2px;height:1em;background:var(--accent);
-    vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite;
-  }
-  @keyframes blink{50%{opacity:0}}
-
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 
   .btn{
@@ -284,7 +243,6 @@
   section{
     padding:88px 0;text-align:center;position:relative;z-index:1;
     scroll-margin-top:calc(var(--header-h) + var(--safe-top) + 10px);
-    content-visibility:auto;contain-intrinsic-size:800px;
   }
   .section-title{
     font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);
@@ -329,71 +287,6 @@
   .about-bio h3 svg{width:17px;height:17px}
   .about-bio p{color:#cdd3df;font-size:1.02rem;line-height:1.75;position:relative;z-index:1}
   .about-bio p + p{margin-top:14px}
-
-  .about-divider{
-    height:1px;width:80%;
-    background:linear-gradient(90deg,transparent,rgba(62,232,197,.3),rgba(139,123,255,.3),transparent);
-    margin:0 auto;position:relative;
-  }
-  .about-divider::after{
-    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:8px;height:8px;border-radius:50%;
-    background:var(--accent);
-    box-shadow:0 0 16px var(--accent),0 0 5px var(--accent);
-  }
-
-  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .stat{
-    position:relative;background:var(--card);
-    border:1px solid var(--stroke-2);
-    border-radius:var(--radius);
-    padding:26px 18px 24px;text-align:center;
-    transition:border-color .3s,box-shadow .3s,transform .3s,background .3s;
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    overflow:hidden;
-  }
-  .stat::before{
-    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-    width:44px;height:2px;background:var(--grad);border-radius:0 0 2px 2px;
-    opacity:.85;
-  }
-  .stat:hover{
-    border-color:rgba(62,232,197,.45);
-    box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 1px rgba(62,232,197,.12) inset;
-    transform:translateY(-4px);
-    background:var(--card-hover);
-  }
-  .stat-icon{
-    width:42px;height:42px;border-radius:11px;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(62,232,197,.1);
-    border:1px solid rgba(62,232,197,.28);
-    color:var(--accent);
-    margin:0 auto 14px;
-    transition:transform .35s;
-  }
-  .stat:hover .stat-icon{transform:scale(1.1) rotate(-4deg)}
-  .stat-icon svg{width:21px;height:21px}
-  .stat-value{
-    font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;line-height:1;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:6px;letter-spacing:-1px;
-  }
-  .stat-label{font-size:.82rem;color:var(--muted);letter-spacing:.4px}
-
-  @media(max-width:560px){
-    .about-bio{padding:24px 20px 24px 26px}
-    .about-bio h3{font-size:.76rem;letter-spacing:2.5px}
-    .about-bio p{font-size:.96rem}
-    .stats{grid-template-columns:1fr 1fr}
-    .stat:last-child{grid-column:1 / -1}
-    .stat{padding:22px 14px 20px}
-  }
-  @media(max-width:380px){
-    .about-bio{padding:22px 18px 22px 24px}
-    .stats{grid-template-columns:1fr}
-    .stat:last-child{grid-column:auto}
-  }
 
   .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
   .skill-card{
@@ -487,6 +380,7 @@
 
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .85s cubic-bezier(.2,.8,.3,1),transform .85s cubic-bezier(.2,.8,.3,1)}
   .reveal.visible{opacity:1;transform:none}
+  .project.reveal.visible{transition:opacity .85s ease,transform .15s ease-out,border-color .35s,box-shadow .35s,background .35s}
 
   .toast-wrap{
     position:fixed;left:50%;bottom:calc(24px + var(--safe-bottom));
@@ -577,7 +471,6 @@
     position:fixed;inset:0;z-index:2000;pointer-events:none;
   }
 
-  /* ===== УВЕЛИЧЕННЫЙ ЗАГРУЗЧИК С ЧЕЛОВЕЧКОМ ===== */
   .circ-loader{
     position:fixed;inset:0;z-index:1500;
     display:flex;align-items:center;justify-content:center;
@@ -687,7 +580,40 @@
     50%{transform:translateY(15px)}
     100%{transform:translateY(-8px)}
   }
-  /* ===== /ЗАГРУЗЧИК С ЧЕЛОВЕЧКОМ ===== */
+
+  .contact-status{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin:0 auto 30px;
+    padding:8px 18px 8px 14px;
+    border-radius:999px;
+    background:rgba(62,232,197,.06);
+    border:1px solid rgba(62,232,197,.18);
+    color:var(--muted);
+    font-size:.86rem;
+    letter-spacing:.2px;
+    transition:border-color .3s, background .3s, color .3s;
+  }
+  .contact-status:hover{
+    border-color:rgba(62,232,197,.35);
+    background:rgba(62,232,197,.09);
+    color:var(--text);
+  }
+  .status-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 10px var(--accent);
+    animation:pulse 2s infinite;
+    flex-shrink:0;
+  }
+  @media(max-width:560px){
+    .contact-status{
+      font-size:.78rem;
+      padding:7px 14px 7px 12px;
+      text-align:left;
+    }
+  }
 
   @media(hover:none){
     .skill-card:hover{transform:none;box-shadow:none;background:var(--card)}
@@ -708,7 +634,7 @@
     .nav-overlay{display:block}
     .nav-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
     .nav-links{
-      position:fixed;top:calc(var(--header-h) + var(--safe-top));left:0;right:0;
+      position:absolute;top:100%;left:calc(50% - 50vw);right:calc(50% - 50vw);
       flex-direction:column;gap:0;background:rgba(10,12,17,.98);
       backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
       border-bottom:1px solid var(--stroke-2);border-radius:0 0 var(--radius-xl) var(--radius-xl);
@@ -792,9 +718,35 @@
     html{scroll-behavior:auto}
     .avatar-wrap{animation:none}
     .cursor-glow{display:none}
-    .typing-caret{animation:none}
     .magnetic{transform:none!important}
     .toast::after{animation:none;display:none}
+  }
+
+  h1{text-wrap:balance}
+  section{padding:72px 0}
+  .about-bio a,.more a{color:var(--accent)}
+  .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px;margin:0 auto}
+  .skill-card h3{margin-bottom:8px}
+  .skill-card .lead{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .cases{display:grid;gap:24px;max-width:960px;margin:0 auto;text-align:left}
+  .case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--card);border:1px solid var(--stroke-2);border-radius:var(--radius-xl);overflow:hidden}
+  .case .thumb{position:relative;min-height:300px;background:linear-gradient(135deg,#1a1030,#0d2a2a);display:grid;place-items:center}
+  .case .cover{font-size:2.6rem;font-weight:800;color:rgba(255,255,255,.3)}
+  .case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .case .body{padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .case h3{font-size:1.5rem;line-height:1.25}
+  .case p{color:var(--muted)}
+  .case dl{width:100%;border-top:1px solid var(--stroke)}
+  .case dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--stroke);font-size:.9rem}
+  .case dt{color:var(--muted)}
+  .case dd{text-align:right;font-weight:600}
+  .case .btn{margin-top:auto}
+  .more{margin-top:28px;color:var(--muted)}
+  @media(max-width:700px){
+    .case,.skills-grid{grid-template-columns:minmax(0,1fr)}
+    .case .thumb{min-height:0;aspect-ratio:4/3}
+    .case .body{padding:22px}
+    .case .btn{width:100%}
   }
 </style>
 </head>
@@ -812,9 +764,6 @@
 <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="read-progress" id="read-progress" aria-hidden="true"></div>
-<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
-
 <header id="site-header">
   <div class="container nav">
     <div class="logo">Тимур <span>Портфолио</span></div>
@@ -824,9 +773,9 @@
       </span>
     </button>
     <nav class="nav-links" id="nav-links">
-      <a href="#about">Обо мне</a>
-      <a href="#skills">Навыки</a>
       <a href="#projects">Проекты</a>
+      <a href="#skills">Навыки</a>
+      <a href="#about">Обо мне</a>
       <a href="#contacts">Контакты</a>
     </nav>
   </div>
@@ -845,13 +794,13 @@
       <div class="hero-inner">
         <div class="badge"><span class="dot" aria-hidden="true"></span>Открыт к интересным проектам</div>
         <h1>Привет, я <span class="grad">Тимур</span><br>Пишу код и делаю игры.</h1>
-        <p>Программист, системный администратор и <span class="typing" id="typing">GameDev<span class="typing-caret" aria-hidden="true"></span></span>. Занимаюсь разработкой сайтов и игр, люблю учить что-то новое — и иногда пишу тексты для песен.</p>
+        <p>Программист, системный администратор и GameDev-разработчик. Создаю сайты и игры, настраиваю серверы.</p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary magnetic">
+          <a href="#projects" class="btn btn-primary">
             Смотреть проекты
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#contacts" class="btn btn-ghost magnetic">
+          <a href="#contacts" class="btn btn-ghost">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             Связаться
           </a>
@@ -860,49 +809,42 @@
     </div>
   </div>
 
-  <section id="about">
+  <section id="projects">
     <div class="container">
       <div class="reveal">
-        <div class="section-title">01 — Обо мне</div>
-        <h2>Немного о себе</h2>
+        <div class="section-title">01 — Проекты</div>
+        <h2>Мои работы</h2>
       </div>
-
-      <div class="about-wrap">
-        <div class="about-bio reveal">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Кто я
-          </h3>
-          <p>Занимаюсь разработкой сайтов и игр. Люблю учить что-то новое. Я фокусируюсь на создании семантически правильной, доступной и оптимизированной вёрстки, которую в дальнейшем легко интегрировать с системами управления контентом или фронтенд-фреймворками.</p>
-          <p>В свободное время пишу тексты для песен.</p>
-        </div>
-
-        <div class="about-divider reveal" aria-hidden="true"></div>
-
-        <div class="stats" id="stats">
-          <div class="stat reveal">
-            <div class="stat-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h6l2 3h8v13z"/><path d="M4 20h16"/></svg>
-            </div>
-            <div class="stat-value" data-count="3">0</div>
-            <div class="stat-label">проекта</div>
+      <div class="cases">
+        <article class="case reveal">
+          <div class="thumb"><span class="cover" aria-hidden="true">7-B</span><img src="file/logo.png" alt="Объект 7-B" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Объект 7-B</h3>
+            <p>3D-хоррор от первого лица. Атмосфера, свет и саспенс.</p>
+            <dl><div><dt>Движок</dt><dd>Godot</dd></div><div><dt>Платформа</dt><dd>Windows</dd></div><div><dt>Жанр</dt><dd>Хоррор</dd></div></dl>
+            <button type="button" class="btn btn-primary" data-download="https://drive.google.com/uc?export=download&id=1Q6GYRWgf23vuwwAMdyxEHDCByFEuPi_q" id="download-project" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Скачать игру</button>
           </div>
-          <div class="stat reveal">
-            <div class="stat-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <div class="stat-value" data-count="13">0</div>
-            <div class="stat-label">технологий</div>
+        </article>
+        <article class="case reveal">
+          <div class="thumb"><span class="cover" aria-hidden="true">Музыка</span><img src="file/ai.jpg" alt="Музыка" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Телеграм-канал с песнями</h3>
+            <p>Мои тексты и музыка — личное творчество в Telegram.</p>
+            <dl><div><dt>Тип</dt><dd>Творчество</dd></div><div><dt>Платформа</dt><dd>Telegram</dd></div></dl>
+            <a class="btn btn-ghost" href="https://t.me/Ai_Myself" target="_blank" rel="noopener noreferrer">Перейти<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <div class="stat reveal">
-            <div class="stat-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </div>
-            <div class="stat-value" data-count="4" data-suffix="+">0</div>
-            <div class="stat-label">года в IT</div>
+        </article>
+        <article class="case reveal">
+          <div class="thumb"><span class="cover" aria-hidden="true">Кафе</span><img src="https://avatars.mds.yandex.net/i?id=3f1a228c4f9ba9e10d1cfeef263e2fa45f67e652-4824334-images-thumbs&n=13" alt="Сайт кафе" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Сайт кафе в Краснодаре</h3>
+            <p>Участвовал в разработке сайта для кафе.</p>
+            <dl><div><dt>Тип</dt><dd>Сайт</dd></div><div><dt>Моя роль</dt><dd>Участник разработки</dd></div><div><dt>Город</dt><dd>Краснодар</dd></div></dl>
+            <a class="btn btn-ghost" href="https://cafekrasnodar.ru/" target="_blank" rel="noopener noreferrer">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-        </div>
+        </article>
       </div>
+      <p class="more reveal">Код и другие работы на <a href="https://github.com/Dotkulov" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </div>
   </section>
 
@@ -910,14 +852,15 @@
     <div class="container">
       <div class="reveal">
         <div class="section-title">02 — Навыки</div>
-        <h2>Технологии и инструменты</h2>
+        <h2>Что я делаю</h2>
       </div>
       <div class="skills-grid">
         <div class="skill-card reveal">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-            Фронтенд
+            Сайты
           </h3>
+          <p class="lead">Вёрстка и интерфейсы, которые работают на телефоне и компьютере.</p>
           <div class="tags">
             <span class="tag">HTML</span><span class="tag">CSS</span>
             <span class="tag">JavaScript</span><span class="tag">TypeScript</span>
@@ -927,8 +870,9 @@
         <div class="skill-card reveal">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
-            Бэкенд
+            Серверная часть
           </h3>
+          <p class="lead">Логика сайтов и приложений на стороне сервера.</p>
           <div class="tags">
             <span class="tag">Node.js</span><span class="tag">PHP</span>
             <span class="tag">Python</span>
@@ -937,8 +881,9 @@
         <div class="skill-card reveal">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
-            Gamedev
+            Игры
           </h3>
+          <p class="lead">Разработка игр на Godot, в том числе 3D.</p>
           <div class="tags">
             <span class="tag">C#</span><span class="tag">Godot</span>
           </div>
@@ -946,8 +891,9 @@
         <div class="skill-card reveal">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Системное администрирование
+            Серверы
           </h3>
+          <p class="lead">Настройка и администрирование Linux-серверов.</p>
           <div class="tags">
             <span class="tag">Администрирование серверов</span><span class="tag">Linux</span>
           </div>
@@ -956,59 +902,18 @@
     </div>
   </section>
 
-  <section id="projects">
+  <section id="about">
     <div class="container">
       <div class="reveal">
-        <div class="section-title">03 — Проекты</div>
-        <h2>Мои работы</h2>
+        <div class="section-title">03 — Обо мне</div>
+        <h2>Немного о себе</h2>
       </div>
-      <div class="projects-grid">
-        <button type="button" class="project reveal" data-download="https://drive.google.com/uc?export=download&id=1Q6GYRWgf23vuwwAMdyxEHDCByFEuPi_q" id="download-project" aria-haspopup="dialog">
-          <div class="thumb">
-            <img src="file/logo.png" alt="Объект 7-B" loading="lazy" decoding="async" draggable="false"
-                 onerror="this.src='https://placehold.co/600x600/1a1030/3ee8c5?text=Object+7-B'">
-            <div class="img-shield" aria-hidden="true"></div>
-          </div>
-          <div class="body">
-            <h3>Объект 7-B</h3>
-            <p>3D-хоррор от первого лица на движке Godot. Атмосфера, свет и саспенс.</p>
-            <span class="link-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Скачать
-            </span>
-          </div>
-        </button>
 
-        <a class="project reveal" href="https://t.me/Ai_Myself" target="_blank" rel="noopener noreferrer">
-          <div class="thumb">
-            <img src="file/ai.jpg" alt="Телеграм-канал с песнями" loading="lazy" decoding="async" draggable="false"
-                 onerror="this.src='https://placehold.co/600x600/0d2a2a/3ee8c5?text=Ai+Myself'">
-            <div class="img-shield" aria-hidden="true"></div>
-          </div>
-          <div class="body">
-            <h3>Телеграм-канал с песнями</h3>
-            <p>Мои тексты и музыка — личное творчество в Telegram.</p>
-            <span class="link-hint">
-              t.me/Ai_Myself
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="project reveal" href="https://cafekrasnodar.ru/" target="_blank" rel="noopener noreferrer">
-          <div class="thumb">
-            <img src="https://avatars.mds.yandex.net/i?id=3f1a228c4f9ba9e10d1cfeef263e2fa45f67e652-4824334-images-thumbs&n=13" alt="Сайт кафе" loading="lazy" decoding="async" draggable="false"
-                 onerror="this.src='https://placehold.co/600x600/2a1a10/3ee8c5?text=Cafe+Krasnodar'">
-            <div class="img-shield" aria-hidden="true"></div>
-          </div>
-          <div class="body">
-            <h3>Сайт кафе</h3>
-            <p>Участвовал в разработке сайта для кафе в Краснодаре.</p>
-            <span class="link-hint">
-              cafekrasnodar.ru
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </span>
-          </div>
-        </a>
+      <div class="about-wrap">
+        <div class="about-bio reveal">
+          <p>Больше четырёх лет в IT: делаю сайты и игры, администрирую Linux-серверы, люблю учить новое. Фокусируюсь на семантической, доступной и оптимизированной вёрстке, которую легко поддерживать и встраивать в фреймворки.</p>
+          <p>В играх ценю атмосферу — 3D-хоррор на Godot про свет, звук и саспенс. Вне кода пишу тексты для песен, они выходят в <a href="https://t.me/Ai_Myself" target="_blank" rel="noopener noreferrer">моём Telegram-канале</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1018,6 +923,12 @@
       <div class="section-title">04 — Контакты</div>
       <h2>Давай на связи</h2>
       <p>Открыт к сотрудничеству, интересным задачам и просто хорошим разговорам о коде.</p>
+
+      <div class="contact-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Сейчас на связи · Нальчик - Сочи, UTC+3 · отвечаю в течение дня</span>
+      </div>
+
       <div class="contact-links">
         <a class="btn btn-primary" href="https://t.me/Tim_Dot" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
@@ -1066,7 +977,6 @@
   </div>
 </div>
 
-<!-- ОВЕРЛЕЙ ЗАГРУЗКИ С ЧЕЛОВЕЧКОМ -->
 <div class="circ-loader" id="circ-loader" role="status" aria-live="polite" aria-label="Идёт загрузка">
   <div class="circ">
     <div class="load">Загрузка. . . </div>
@@ -1086,21 +996,15 @@
   var isCoarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
   document.addEventListener('contextmenu', function(e){
-    if (e.target.tagName === 'IMG'){
-      var wrap = e.target.closest('.thumb');
-      if (wrap){ wrap.classList.add('shake'); setTimeout(function(){ wrap.classList.remove('shake'); }, 380); }
-    }
+    var wrap = e.target.closest && e.target.closest('.thumb, .avatar-wrap');
+    if (!wrap) return;
     e.preventDefault();
+    wrap.classList.add('shake');
+    setTimeout(function(){ wrap.classList.remove('shake'); }, 380);
   });
   document.addEventListener('dragstart', function(e){
     if (e.target.tagName === 'IMG') e.preventDefault();
   });
-  document.addEventListener('keydown', function(e){
-    var key = (e.key || '').toLowerCase();
-    var ctrl = e.ctrlKey || e.metaKey;
-    if (ctrl && (key === 'c' || key === 'x' || key === 'a' || key === 's' || key === 'u')) e.preventDefault();
-  });
-
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -1145,18 +1049,15 @@
     }catch(e){ return false; }
   }
 
-  var readProgress = document.getElementById('read-progress');
   var backTop = document.getElementById('back-top');
   var backTopRing = document.getElementById('back-top-ring');
   var header = document.getElementById('site-header');
-  var bgLayer = document.getElementById('bg-layer');
   var RING_LEN = 163.36;
 
   function updateScrollUI(){
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
     var p = max > 0 ? (h.scrollTop / max) : 0;
-    if (readProgress) readProgress.style.width = (p * 100) + '%';
     if (backTop) backTop.classList.toggle('show', window.scrollY > 500);
     if (backTopRing) backTopRing.style.strokeDashoffset = (RING_LEN * (1 - p)).toFixed(2);
     if (header) header.classList.toggle('scrolled', window.scrollY > 30);
@@ -1195,155 +1096,10 @@
       var target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
-      var headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
-      var top = target.getBoundingClientRect().top + window.scrollY - headerH - 10;
+      var top = target.getBoundingClientRect().top + window.scrollY - header.offsetHeight + 1;
       window.scrollTo({ top: top, behavior: prefersReduce ? 'auto' : 'smooth' });
     });
   });
-
-  (function initGlow(){
-    if (prefersReduce) return;
-    var glow = document.getElementById('cursor-glow');
-    if (!glow) return;
-    if (isCoarse){
-      var show = function(x,y){
-        glow.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-        glow.classList.add('active');
-      };
-      var hide = function(){ glow.classList.remove('active'); };
-      window.addEventListener('touchstart', function(e){ var t=e.touches[0]; if(t) show(t.clientX,t.clientY); }, { passive: true });
-      window.addEventListener('touchmove', function(e){ var t=e.touches[0]; if(t) show(t.clientX,t.clientY); }, { passive: true });
-      window.addEventListener('touchend', hide, { passive: true });
-      window.addEventListener('touchcancel', hide, { passive: true });
-    } else {
-      var tx=-9999, ty=-9999, cx=-9999, cy=-9999, raf=null, visible=false;
-      function loop(){
-        cx += (tx - cx) * 0.18;
-        cy += (ty - cy) * 0.18;
-        glow.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-        if (Math.abs(tx-cx) > 0.5 || Math.abs(ty-cy) > 0.5) raf = requestAnimationFrame(loop);
-        else raf = null;
-      }
-      document.addEventListener('mousemove', function(e){
-        tx = e.clientX; ty = e.clientY;
-        if (!visible){ visible = true; if (cx < -1000){ cx = tx; cy = ty; } glow.classList.add('active'); }
-        if (!raf) raf = requestAnimationFrame(loop);
-      }, { passive: true });
-      document.addEventListener('mouseleave', function(){ visible = false; glow.classList.remove('active'); });
-      document.addEventListener('visibilitychange', function(){ if (document.hidden){ visible = false; glow.classList.remove('active'); } });
-    }
-  })();
-
-  (function initBgParallax(){
-    if (prefersReduce || isCoarse || !bgLayer) return;
-    var tx=0, ty=0, cx=0, cy=0, raf=null;
-    function loop(){
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      bgLayer.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-      if (Math.abs(tx-cx) > 0.5 || Math.abs(ty-cy) > 0.5) raf = requestAnimationFrame(loop);
-      else raf = null;
-    }
-    document.addEventListener('mousemove', function(e){
-      tx = (e.clientX / window.innerWidth - .5) * -40;
-      ty = (e.clientY / window.innerHeight - .5) * -40;
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-  })();
-
-  (function initAvatarParallax(){
-    if (prefersReduce || isCoarse) return;
-    var wrap = document.getElementById('avatar-wrap');
-    if (!wrap) return;
-    document.addEventListener('mousemove', function(e){
-      var x = (e.clientX / window.innerWidth - .5) * 2;
-      var y = (e.clientY / window.innerHeight - .5) * 2;
-      wrap.style.transform = 'translate(' + (x * 8) + 'px,' + (y * 8) + 'px)';
-    }, { passive: true });
-  })();
-
-  (function initMagnetic(){
-    if (prefersReduce || isCoarse) return;
-    document.querySelectorAll('.magnetic').forEach(function(el){
-      el.addEventListener('mousemove', function(e){
-        var r = el.getBoundingClientRect();
-        var dx = (e.clientX - (r.left + r.width/2)) * 0.18;
-        var dy = (e.clientY - (r.top + r.height/2)) * 0.28;
-        el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-      });
-      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
-    });
-  })();
-
-  (function initTilt(){
-    if (prefersReduce || isCoarse) return;
-    document.querySelectorAll('.project').forEach(function(card){
-      card.addEventListener('mousemove', function(e){
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - .5;
-        var py = (e.clientY - r.top) / r.height - .5;
-        card.style.transform = 'perspective(900px) rotateX(' + (-py * 6) + 'deg) rotateY(' + (px * 6) + 'deg) translateY(-4px)';
-      });
-      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
-    });
-  })();
-
-  window.addEventListener('blur', function(){
-    document.querySelectorAll('.project').forEach(function(c){ c.style.transform = ''; });
-  });
-
-  (function initTyping(){
-    if (prefersReduce) return;
-    var el = document.getElementById('typing');
-    if (!el) return;
-    var text = 'GameDev';
-    var caret = el.querySelector('.typing-caret');
-    var node = document.createTextNode('');
-    el.textContent = '';
-    el.appendChild(node);
-    el.appendChild(caret);
-    var i = 0;
-    function type(){
-      if (i < text.length){ node.nodeValue = text.slice(0, ++i); setTimeout(type, 90); }
-      else setTimeout(erase, 2200);
-    }
-    function erase(){
-      if (i > 0){ node.nodeValue = text.slice(0, --i); setTimeout(erase, 50); }
-      else setTimeout(type, 400);
-    }
-    setTimeout(type, 600);
-  })();
-
-  (function initCounters(){
-    var container = document.getElementById('stats');
-    if (!container) return;
-    var counters = container.querySelectorAll('.stat-value');
-    var done = false;
-    function animate(){
-      if (done) return; done = true;
-      counters.forEach(function(el){
-        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
-        var suffix = el.getAttribute('data-suffix') || '';
-        if (prefersReduce){ el.textContent = target + suffix; return; }
-        var start = null;
-        var dur = 1400;
-        function step(ts){
-          if (!start) start = ts;
-          var p = Math.min((ts - start) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased) + suffix;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }
-    if ('IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(en){ if (en.isIntersecting){ animate(); io.disconnect(); } });
-      }, { threshold: .4 });
-      io.observe(container);
-    } else { animate(); }
-  })();
 
   var burger = document.getElementById('burger');
   var navLinks = document.getElementById('nav-links');
@@ -1374,7 +1130,7 @@
   var downloadBtn = document.getElementById('download-project');
 
   var circLoader = document.getElementById('circ-loader');
-  var LOADER_DELAY = 3000;
+  var LOADER_DELAY = 1200;
 
   var MODAL_DEFAULT_HTML =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Скачать';
@@ -1470,7 +1226,7 @@
       modalIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       modalTitle.textContent = 'Скачивание началось…';
       var fallback = document.createElement('span');
-      fallback.innerHTML = 'Если загрузка не началась автоматически, <a href="' + currentUrl.replace(/"/g,'&quot;') + '" target="_blank" rel="noopener noreferrer">откройте файл на Google Диске</a> и нажмите «Скачать».';
+      fallback.innerHTML = 'Если загрузка не началась автоматически, <a href="' + currentUrl.replace(/uc\?export=download&id=([\w-]+)/,'file/d/$1/view').replace(/"/g,'&quot;') + '" target="_blank" rel="noopener noreferrer">откройте файл на Google Диске</a> и нажмите «Скачать».';
       modalDesc.replaceChildren(fallback);
       modalConfirm.innerHTML = 'Закрыть';
       modalConfirm.disabled = false;
@@ -1486,89 +1242,6 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
 
-  (function initRestoreScroll(){
-    if (!('sessionStorage' in window)) return;
-    try{
-      var y = sessionStorage.getItem('scrollY');
-      if (y !== null && parseInt(y,10) > 0){
-        setTimeout(function(){ window.scrollTo(0, parseInt(y,10)); }, 50);
-      }
-    }catch(e){}
-    window.addEventListener('beforeunload', function(){
-      try{ sessionStorage.setItem('scrollY', String(window.scrollY)); }catch(e){}
-    });
-  })();
-
-  (function initPauseOffscreen(){
-    document.addEventListener('visibilitychange', function(){
-      if (document.hidden){
-        document.body.classList.add('page-hidden');
-      } else {
-        document.body.classList.remove('page-hidden');
-      }
-    });
-  })();
-
-  (function initEasterEgg(){
-    if (prefersReduce) return;
-    var buffer = '';
-    var target = 'timur';
-    document.addEventListener('keydown', function(e){
-      var tag = (document.activeElement || {}).tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      var k = (e.key || '').toLowerCase();
-      if (k.length !== 1) return;
-      buffer = (buffer + k).slice(-target.length);
-      if (buffer === target){
-        buffer = '';
-        runConfetti();
-      }
-    });
-
-    function runConfetti(){
-      var canvas = document.getElementById('confetti');
-      if (!canvas) return;
-      var ctx = canvas.getContext('2d');
-      var w = canvas.width = window.innerWidth;
-      var h = canvas.height = window.innerHeight;
-      var colors = ['#3ee8c5','#8b7bff','#e8eaf0','#ff5c8a'];
-      var particles = [];
-      for (var i = 0; i < 120; i++){
-        particles.push({
-          x: Math.random() * w,
-          y: -20 - Math.random() * h * 0.3,
-          vx: (Math.random() - .5) * 3,
-          vy: 2 + Math.random() * 4,
-          size: 4 + Math.random() * 6,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - .5) * .2
-        });
-      }
-      var start = performance.now();
-      function frame(t){
-        var dt = (t - start) / 1000;
-        if (dt > 4){ ctx.clearRect(0,0,w,h); return; }
-        ctx.clearRect(0,0,w,h);
-        particles.forEach(function(p){
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vr;
-          p.vy += 0.08;
-          if (p.y > h + 20) p.y = -20;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = Math.max(0, 1 - dt / 4);
-          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
-          ctx.restore();
-        });
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-  })();
 
 })();
 </script>
